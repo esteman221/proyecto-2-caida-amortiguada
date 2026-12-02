@@ -1,0 +1,27 @@
+# Directorios de compilación
+/build/
+/dist/
+/dist-newstyle/
+/.stack-work/
+
+# Archivos generados por Haskell
+*.hi
+*.o
+*.dyn_hi
+*.dyn_o
+*.hie
+
+# Archivos compilados de algunas implementaciones de Scheme
+*.go
+*.fasl
+*.zo
+**/compiled/
+
+# Archivos temporales
+*.swp
+*.swo
+*~
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db

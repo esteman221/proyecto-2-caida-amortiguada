@@ -1,1 +1,36 @@
-# proyecto-2-caida-amortiguada
+# Proyecto 2 — Simulación de caída amortiguada
+
+Proyecto del curso IC4700 Lenguajes de Programación.
+
+Implementación en Haskell y Scheme de un simulador de caída
+de un paracaidista mediante Runge-Kutta de cuarto orden (RK4),
+con búsqueda automática del coeficiente de resistencia para
+alcanzar una velocidad de aterrizaje objetivo.
+
+## Organización del repositorio
+
+- `docs/`: documentación del proyecto.
+- `src/haskell/`: implementación en Haskell.
+- `src/scheme/`: implementación en Scheme.
+- `pruebas/casos/`: casos de prueba compartidos.
+- `pruebas/haskell/`: pruebas de la implementación en Haskell.
+- `pruebas/scheme/`: pruebas de la implementación en Scheme.
+- `pruebas/resultados/`: evidencias y comparación de resultados.
+
+## Rama principal
+
+La rama principal del repositorio es `main`.
+
+## Versionamiento
+
+### v0.1 — Estructura inicial
+
+- Creación de las carpetas de código, documentación y pruebas.
+- Separación de las implementaciones en Haskell y Scheme.
+- Preparación de espacios para casos compartidos y resultados.
+- Documentación del contexto y la distribución del trabajo.
+- Definición de la arquitectura de código, documentación y pruebas.
+- Separación entre casos compartidos, pruebas por lenguaje
+  y evidencias de ejecución.
+- Pendiente: acordar herramientas, interfaces y representación
+  de datos para ambas implementaciones
