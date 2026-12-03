@@ -23,6 +23,14 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.2 — Planificación y decisiones de implementación
+
+- Distribución del trabajo entre cuatro integrantes.
+- Definición de módulos, interfaces y representación de datos.
+- Selección de GHC para Haskell y GNU Guile para Scheme.
+- Acuerdo de configuración numérica, manejo de errores y pruebas.
+- Incorporación de docs/IMPLEMENTACION.md como referencia común.
+
 ### v0.1 — Estructura inicial
 
 - Creación de las carpetas de código, documentación y pruebas.
