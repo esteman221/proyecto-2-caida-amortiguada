@@ -23,6 +23,20 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3.2 — Refinamiento del calculo del impacto y pruebas
+
+- Definición de tipos compartidos y derivadas en Haskell.
+- Implementación del paso RK4 con manejo de errores.
+- Implementación del refinamiento del impacto mediante
+  bisección temporal.
+- Incorporación de pruebas de RK4 e impacto con referencias
+  analíticas y casos de error.
+- Organización de los casos de prueba de Haskell en
+  pruebas/casos/haskell/.
+- Pendiente: confirmar y registrar la ejecución de las pruebas,
+  completar la documentación de la persona 1 y revisar
+  la integración con la persona 2.
+
 ### v0.3.1 — Implementacion de RK4
 
 - Implementación del paso RK4 en Haskell con control de
