@@ -23,6 +23,15 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3.1 — Implementacion de RK4
+
+- Implementación del paso RK4 en Haskell con control de
+  parámetros y resultados no finitos.
+- Incorporación de siete pruebas de caída libre, resistencia
+  lineal y manejo de entradas inválidas.
+- Pendiente: ejecutar y registrar las pruebas, implementar
+  el refinamiento del impacto y completar su documentación.
+
 ### v0.3 — Núcleo numérico (en desarrollo)
 
 - Definición de tipos compartidos para estados, configuración,
