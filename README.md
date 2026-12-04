@@ -33,6 +33,17 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3.6 — Cierre de la entrega del núcleo Haskell
+
+- Consolidación de los módulos de la persona 1:
+  tipos, derivadas, RK4 y refinamiento del impacto.
+- Registro de 18 pruebas aprobadas y evidencias de convergencia.
+- Documentación matemática, interfaces y trazabilidad con GHC 9.6.7.
+- Actualización del registro de asistencia de IA.
+- Incorporación de docs/Integracion-P2.md con el orden de trabajo,
+  módulos, interfaces y pruebas necesarias para que la persona 2
+  complete la aplicación Haskell.
+
 ### v0.3.5 — Pruebas y Documentacion
 
 - Incorporación de pruebas de evolución durante múltiples pasos

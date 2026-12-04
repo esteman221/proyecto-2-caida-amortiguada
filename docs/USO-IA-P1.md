@@ -68,6 +68,9 @@ a corrección de estilo o redacción.
 | `pruebas/haskell/PruebaImpacto.hs` | Propuesta de siete pruebas de localización del impacto y fallos previstos. |
 | `pruebas/casos/haskell/rk4.md` | Definición de entradas, resultados esperados y tolerancias. |
 | `pruebas/casos/haskell/impacto.md` | Definición de casos de impacto y referencias analíticas. |
+| `pruebas/haskell/PruebaConvergencia.hs` | Pruebas de múltiples pasos y reducción del error al disminuir el paso temporal. |
+| `pruebas/casos/haskell/convergencia.md` | Definición de referencias y criterios de convergencia. |
+| `docs/NUCLEO-HASKELL-P1.md` | Descripción matemática del núcleo e instrucciones de integración. |
 | `README.md` | Redacción de descripciones breves de avance por versión. |
 
 Esta tabla identifica componentes propuestos durante la asistencia.
@@ -301,6 +304,57 @@ el paso temporal.
 
 La ejecución y sus resultados están pendientes de registrar.
 
+23. El usuario compartió la compilación y la salida completa
+    de PruebaConvergencia.hs.
+
+Las cuatro comprobaciones finalizaron correctamente.
+Se observaron factores de reducción del error cercanos a 16
+al dividir el paso temporal entre dos.
+
+Las pruebas fueron ejecutadas por el usuario.
+La IA interpretó los resultados y propuso documentarlos.
+
+Codigo dado:
+
+>ghc -Wall -isrc/haskell \
+>               -outputdir build/pruebas-convergencia \
+>               pruebas/haskell/PruebaConvergencia.hs \
+>               -o build/pruebas-convergencia/prueba-convergencia
+>
+>       ./build/pruebas-convergencia/prueba-convergencia
+>[1 of 5] Compiling Tipos            ( src/haskell/Tipos.hs, build/pruebas-convergencia/Tipos.o )
+>[2 of 5] Compiling Modelo           ( src/haskell/Modelo.hs, build/pruebas-convergencia/Modelo.o )
+>[3 of 5] Compiling RK4              ( src/haskell/RK4.hs, build/pruebas-convergencia/RK4.o )
+>[4 of 5] Compiling Main             ( pruebas/haskell/PruebaConvergencia.hs, build/pruebas-convergencia/Main.o )
+>[5 of 5] Linking build/pruebas-convergencia/prueba-convergencia
+>Errores tras 100 pasos, hasta t=2 s:
+>h=0.020 | error x=3.599886611028e-9 m | error v=3.599886611028e-9 m/s
+>
+>Convergencia hasta t=1 s:
+>h=0.100 | error x=3.269094760228e-6 m | error v=3.269094759339e-6 m/s
+>h=0.050 | error x=1.959655140382e-7 m | error v=1.959655149264e-7 m/s
+>h=0.025 | error x=1.199509824801e-8 m | error v=1.199509735983e-8 m/s
+>
+.Resultados:
+>[OK] CONV-01: posicion despues de 100 pasos
+>[OK] CONV-02: velocidad despues de 100 pasos
+>[OK] CONV-03: convergencia de posicion
+>[OK] CONV-04: convergencia de velocidad
+>Todas las pruebas de convergencia pasaron.
+
+24. El usuario solicitó un documento Integracion-P2 que explicara
+    cómo iniciar la parte de la persona 2, utilizar el trabajo
+    de la persona 1 y consultar la organización y documentación.
+
+La IA preparó la guía de integración, los contratos de los módulos,
+el orden de implementación y los criterios de verificación.
+
+Esta entrada resume la solicitud; el texto íntegro es:
+
+>Antes de enviar esto, realice un documento de Integracion-P2 que diga como se podria empezar o hacer la parte de la persona 2, junto a todo lo que a esta persona le podria interesar de lo que hizo la persona 1, 
+>al igual que la organizacion, documentos a leer y demas. 
+>Ya con eso, creo que podria estar al 100% la parte de la Persona 1 no?
+
 ## 7. Problema detectado y corrección propuesta
 
 ### Error al encontrar Prelude
@@ -329,6 +383,8 @@ El problema no requirió modificar el código de esos módulos.
 | Pruebas de RK4 | Siete pruebas aprobadas; salida de ejecución compartida por el usuario. |
 | Pruebas de impacto | Siete pruebas aprobadas; salida de ejecución compartida por el usuario. |
 | Integración con la persona 2 | Pendiente de registrar. |
+| Múltiples pasos y convergencia | Cuatro comprobaciones aprobadas; salida compartida por el usuario. |
+| Compilador | GHC 9.6.7, confirmado mediante salida de terminal. |
 
 La comprobación con `-fno-code` verifica sintaxis y tipos.
 No demuestra por sí sola que los resultados físicos o numéricos

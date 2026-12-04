@@ -511,26 +511,52 @@ archivos de prueba definen un módulo llamado `Main`.
 
 ## 10. Validación y entrega
 
-Hasta la evidencia registrada en la conversación:
+El núcleo Haskell de la persona 1 cuenta con:
 
-- `Tipos.hs` y `Modelo.hs` superaron la comprobación de sintaxis
-  y tipos con GHC.
-- La ejecución de las pruebas RK4 e impacto está pendiente
-  de confirmación.
-- La integración con la simulación de la persona 2 está pendiente.
+- Tipos compartidos.
+- Cálculo de derivadas.
+- Paso RK4.
+- Refinamiento del impacto.
+- Documentación matemática e interfaces.
+- Pruebas y evidencias de ejecución.
 
-Para cerrar la entrega del núcleo se requiere:
+### Verificaciones realizadas
 
-- [ ] Compilar RK4 e Impacto sin errores.
-- [ ] Ejecutar las siete pruebas de RK4.
-- [ ] Ejecutar las siete pruebas de impacto.
-- [ ] Registrar las salidas y el commit evaluado.
-- [ ] Revisar resultados con resistencia sobre varios pasos
-      y al reducir el paso temporal.
-- [ ] Comprobar con la persona 2 el uso de las interfaces.
-- [ ] Actualizar el registro de uso de IA.
+- [x] Comprobación de sintaxis y tipos de los módulos iniciales.
+- [x] Compilación de los ejecutables de pruebas.
+- [x] Siete pruebas de RK4 aprobadas.
+- [x] Siete pruebas de impacto aprobadas.
+- [x] Cuatro pruebas de múltiples pasos y convergencia aprobadas.
+- [x] Identificación del compilador: GHC 9.6.7.
 
-El código propuesto y los resultados esperados no constituyen
-por sí solos evidencia de pruebas aprobadas.
+Los resultados y la referencia del repositorio se encuentran en
+`../pruebas/resultados/haskell-nucleo.md`.
 
-Esto debe ser revisado por la Persona 2, a la hora de recibir los avances.
+### Entrega a la persona 2
+
+Los módulos disponibles son:
+
+- `Tipos`
+- `Modelo`
+- `RK4`
+- `Impacto`
+
+La persona 2 debe reutilizar los tipos y respetar las interfaces
+descritas en este documento.
+
+Al refinar el impacto debe proporcionar el estado anterior
+al cruce del suelo y sumar únicamente el incremento temporal
+refinado al tiempo acumulado anterior.
+
+Los resultados `Left` deben propagarse como fallos.
+
+### Pendientes de integración conjunta
+
+- [ ] Conectar el núcleo con Configuracion.hs y Simulacion.hs.
+- [ ] Comprobar la simulación completa hasta el suelo.
+- [ ] Comprobar la búsqueda automática de beta.
+- [ ] Ejecutar el caso completo del enunciado.
+
+Estas comprobaciones dependen de los componentes de la persona 2.
+La aprobación de las pruebas del núcleo no implica que el
+programa completo ya esté integrado o validado.
