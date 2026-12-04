@@ -33,6 +33,12 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3.5 — Pruebas y Documentacion
+
+- Incorporación de pruebas de evolución durante múltiples pasos
+  y convergencia de RK4 al reducir el paso temporal.
+- Pendiente: ejecutar y registrar las cuatro comprobaciones nuevas.
+
 ### v0.3.5 — Respecto a la Documentacion (nuevamente)
 
 - Aprobación de 14 pruebas del núcleo Haskell: siete de RK4

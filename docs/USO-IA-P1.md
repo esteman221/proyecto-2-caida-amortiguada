@@ -291,6 +291,16 @@ Codigo dado:
 >[OK] IMP-07: propagar error de masa desde RK4
 >Todas las pruebas de impacto pasaron.
 
+22. “A continuar”
+
+La IA propuso PruebaConvergencia.hs y la documentación de sus casos.
+
+Las pruebas comparan la evolución con resistencia frente a la
+solución analítica y comprueban la reducción del error al disminuir
+el paso temporal.
+
+La ejecución y sus resultados están pendientes de registrar.
+
 ## 7. Problema detectado y corrección propuesta
 
 ### Error al encontrar Prelude
