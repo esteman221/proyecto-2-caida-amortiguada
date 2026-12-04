@@ -1,0 +1,333 @@
+# Uso de inteligencia artificial — Persona 1 del Proyecto 2
+
+## 1. Alcance
+
+Este documento registra el uso de inteligencia artificial como apoyo
+para la parte de la persona 1 del Proyecto 2: desarrollo del núcleo
+numérico de la simulación de caída amortiguada en Haskell.
+
+La denominación P1 en el nombre de este archivo significa
+“persona 1”, no “Proyecto 1”.
+
+Comprende:
+
+- Representación de datos compartidos.
+- Cálculo de derivadas.
+- Integración mediante Runge-Kutta de cuarto orden.
+- Refinamiento del impacto mediante bisección temporal.
+- Pruebas del núcleo numérico.
+- Documentación y explicaciones relacionadas con estas tareas.
+
+No incluye como trabajo de la persona 1 la implementación completa
+de la simulación, la búsqueda de beta, la entrada/salida ni el programa
+principal, asignados a la persona 2.
+
+Tampoco documenta las implementaciones en Scheme de las personas 3 y 4.
+
+## 2. Asistente utilizado
+
+| Aspecto | Registro |
+|---|---|
+| Herramienta | ChatGPT |
+| Proveedor | OpenAI |
+| Modelo específico | GPT-6 Astra (Medium) |
+| Modalidad de acceso | Web |
+| Asistentes adicionales | Ninguno |
+
+El nombre del producto no identifica necesariamente el modelo
+que respondió cada solicitud.
+
+Si se utilizan otros asistentes, se registrarán por separado,
+indicando sus tareas y la justificación de su uso.
+
+## 3. Actividades asistidas
+
+La IA se utilizó para:
+
+- Proponer y explicar la arquitectura modular.
+- Definir interfaces y representaciones de datos.
+- Generar propuestas de código en Haskell.
+- Explicar la sintaxis y las decisiones del enfoque funcional.
+- Preparar pruebas basadas en resultados matemáticos conocidos.
+- Proponer validaciones y propagación explícita de errores.
+- Diagnosticar un problema de instalación del compilador.
+- Redactar documentación y descripciones para el versionamiento.
+
+La asistencia incluyó generación de código; no se limitó
+a corrección de estilo o redacción.
+
+## 4. Componentes relacionados
+
+| Componente | Asistencia recibida |
+|---|---|
+| `src/haskell/Tipos.hs` | Definición de estados, derivadas, configuración, resultados y errores. |
+| `src/haskell/Modelo.hs` | Implementación de las derivadas del modelo físico. |
+| `src/haskell/RK4.hs` | Implementación del paso RK4 y comprobación de parámetros y resultados finitos. |
+| `src/haskell/Impacto.hs` | Refinamiento del impacto mediante bisección y propagación de errores. |
+| `pruebas/haskell/PruebaRK4.hs` | Propuesta de siete pruebas numéricas y de manejo de errores. |
+| `pruebas/haskell/PruebaImpacto.hs` | Propuesta de siete pruebas de localización del impacto y fallos previstos. |
+| `pruebas/casos/haskell/rk4.md` | Definición de entradas, resultados esperados y tolerancias. |
+| `pruebas/casos/haskell/impacto.md` | Definición de casos de impacto y referencias analíticas. |
+| `README.md` | Redacción de descripciones breves de avance por versión. |
+
+Esta tabla identifica componentes propuestos durante la asistencia.
+Su presencia en el repositorio y su validación deben comprobarse
+mediante el código y las evidencias de ejecución.
+
+## 5. Decisiones explicadas mediante la asistencia
+
+### Separación del cálculo y la entrada/salida
+
+El núcleo recibe datos y devuelve resultados sin leer la consola
+ni imprimir mensajes.
+
+Esto facilita las pruebas y permite que la persona 2 reutilice
+las funciones desde el programa completo.
+
+### Representación de resultados
+
+Se utiliza `Either ErrorCalculo a`:
+
+- `Left` representa un fallo.
+- `Right` contiene un resultado válido.
+
+Esto permite propagar errores sin confundirlos con valores numéricos.
+
+### Datos inmutables
+
+Los avances generan estados nuevos.
+
+Los cambios de configuración utilizados en pruebas crean nuevos
+valores y no modifican la configuración original.
+
+### Campos estrictos
+
+Los registros numéricos utilizan campos estrictos para reducir
+la acumulación de operaciones pendientes.
+
+La aplicación completa también deberá cuidar la evaluación
+de sus acumuladores durante simulaciones largas.
+
+### RK4
+
+Las cuatro pendientes no incluyen el factor temporal `h`.
+Este factor se incorpora en los estados intermedios y en
+la combinación final.
+
+### Refinamiento del impacto
+
+Cada tiempo candidato se evalúa desde el mismo estado previo
+al cruce del suelo.
+
+La bisección reduce el intervalo temporal hasta cumplir
+la tolerancia establecida.
+
+### Pruebas independientes
+
+Se utilizan soluciones analíticas como referencias para comprobar
+los resultados de RK4 y del impacto.
+
+La comparación con una referencia matemática complementa
+la comprobación de sintaxis y tipos.
+
+## 6. Secuencia de prompts vinculados al trabajo
+
+Se transcriben las solicitudes relevantes disponibles en esta
+conversación. No se asignan fechas individuales que no hayan
+sido verificadas.
+
+Los mensajes de planificación se incluyen porque definieron
+el contexto de la implementación de la persona 1.
+
+### 6.1. Planificación del Proyecto 2
+
+1. “Me gustaria iniciar con el Proyecto 2, fragmentelo en 4 partes
+   para 4 personas.”
+
+2. “Como llamo al proyecto?”
+
+3. “Haga un markdown llamado contexto y distribucion o algo asi,
+   donde diga que se debe realizar, cual sera la distribucion de
+   trabajo, que se reutilizara del proyecto 1, y demas aspectos utiles.”
+
+4. “Antes de ello, me gustaria saber la arquitectura de archivos,
+   estilo, una carpeta que se llame docs, otra pruebas, todo eso.
+   Y que eso sea el primer commit.”
+
+5. “Que se da en pruebas/casos?”
+
+6. “Cambie el readme de contexto y distribucion para que poseea
+   tambien cosas de la arquitectura del proyecto como tal, por
+   ejemplo que pruebas/casos posea los casos de prueba.”
+
+7. “Haga de un solo un md de implementacion con todo las decisiones
+   de implementacion ya tomadas, y su justificacion.”
+
+### 6.2. Inicio de la persona 1
+
+8. “Bueno pues sigamos. Recuerde que para el P2, usted debera hacer
+   un md sobre el uso de la IA. Claro, sera llamado USO-IA-P1 donde
+   se dira el uso de la IA SOLO para el Proyecto 1 al igual que la
+   lista de prompts realizado.
+   Una vez con esto, empiece la seccion de la parte 1.”
+
+9. “Hablaba del P2, pero bueno usare ese uso de la IA del P1 tambien.”
+
+La solicitud 8 produjo una confusión entre Proyecto 1 y persona 1.
+La solicitud 9 aclaró que el documento requerido corresponde
+al Proyecto 2. El alcance correcto se establece en la sección 1.
+
+### 6.3. Instalación y diagnóstico
+
+10. “Como se instala ghc en cachyos”
+
+11. Se proporcionó la salida de una ejecución de GHC que falló
+    al no encontrar `Prelude` en el paquete `base-4.18.3.0`.
+
+    Fragmento del diagnóstico recibido:
+
+    > Could not find module ‘Prelude’
+    > There are files missing in the ‘base-4.18.3.0’ package
+
+12. Se proporcionó la salida posterior de la misma comprobación:
+
+    > [1 of 2] Compiling Tipos ( src/haskell/Tipos.hs, nothing )
+    > [2 of 2] Compiling Modelo ( src/haskell/Modelo.hs, nothing )
+
+Los puntos 11 y 12 describen mensajes con comandos y salida
+de terminal. Para conservar su contenido íntegro, debe mantenerse
+también el historial original de la conversación.
+
+### 6.4. RK4 y seguimiento
+
+13. “Que tanto hemos avanzado en la Parte de la Persona 1 del
+    Proyecto 2?”
+
+14. “Sigamos:”
+
+Esta continuación dio lugar a la propuesta de `RK4.hs`,
+`PruebaRK4.hs` y los casos de prueba correspondientes.
+
+15. “Recuerde que usted no me ha dado aun el USO-IA-P1.md de este
+    proyecto verdad.”
+
+16. “Al final de cada avance como este, deme un aproximado de lo
+    que se lleva al proyecto.”
+
+### 6.5. Impacto y organización de pruebas
+
+17. “Continuemos.”
+
+Esta solicitud dio lugar a la propuesta de `Impacto.hs`,
+`PruebaImpacto.hs` y sus casos de prueba.
+
+18. “Antes de ello, en Prueba/ casos se agrego una carpeta llamada
+    haskell para tener todo lo desarrollado en haskell.”
+
+Se ajustaron las rutas de los documentos de casos a:
+
+- `pruebas/casos/haskell/rk4.md`
+- `pruebas/casos/haskell/impacto.md`
+
+Los archivos ejecutables de pruebas permanecen en
+`pruebas/haskell/`.
+
+### 6.6. Consolidación del registro
+
+19. “Sigamos”
+
+Esta solicitud continúa el trabajo y da lugar a la preparación
+del presente documento.
+
+## 7. Problema detectado y corrección propuesta
+
+### Error al encontrar Prelude
+
+Al comprobar los módulos en CachyOS, GHC informó que no encontraba
+`Prelude` y que faltaban archivos de la biblioteca `base`.
+
+La primera instrucción de instalación proporcionada por la IA
+incluía únicamente `ghc`.
+
+Como corrección se indicó instalar `ghc-static` y repetir
+la comprobación.
+
+Después de esa indicación, el usuario compartió una salida
+en la que `Tipos.hs` y `Modelo.hs` se procesaron sin errores
+ni advertencias visibles.
+
+El problema no requirió modificar el código de esos módulos.
+
+## 8. Verificación registrada
+
+| Componente o comprobación | Evidencia disponible |
+|---|---|
+| Sintaxis y tipos de `Tipos.hs` | Salida de GHC compartida por el usuario, sin errores ni advertencias visibles. |
+| Sintaxis y tipos de `Modelo.hs` | Salida de GHC compartida por el usuario, sin errores ni advertencias visibles. |
+| Pruebas de RK4 | Código propuesto; salida de ejecución aún no aportada en este registro. |
+| Pruebas de impacto | Código propuesto; salida de ejecución aún no aportada en este registro. |
+| Integración con la persona 2 | Pendiente de registrar. |
+
+La comprobación con `-fno-code` verifica sintaxis y tipos.
+No demuestra por sí sola que los resultados físicos o numéricos
+sean correctos.
+
+Este registro debe actualizarse cuando se obtengan nuevas evidencias.
+
+## 9. Tokens y costos
+
+El historial disponible no proporciona un desglose verificable
+de tokens ni un costo atribuible exclusivamente a esta parte.
+
+| Dato | Registro |
+|---|---|
+| Tokens de entrada | No aplica. |
+| Tokens de salida | No aplica. |
+| Costo atribuible a la persona 1 del Proyecto 2 | No aplica. |
+| Costo en colones | No aplica. |
+
+No se registrará cero para representar un dato desconocido.
+
+Si se utilizó una suscripción, su costo total no se atribuirá
+automáticamente a esta parte del proyecto.
+
+Cuando el servicio no facilite el desglose solicitado por el
+enunciado, se documentará la limitación y se consultará al profesor
+qué evidencia acepta.
+
+No obstante, la informacion que se puede verificar es que, la suscripcion 20 USD al mes. Y que la distribucion del Proyecto 1 represento aproximadamente 30% del uso de 5 Horas diario. 
+
+En tokens de entrada, ChatGPT no funciona de dicha forma. El plan premium da un uso semanal maximo y un uso de 5 horas seguidas (que al quemarse obliga al usuario a un receso de alrededor de 3 horas).
+Esto mismo sucede con los Tokens de Salida, como se dijo anteriormente, se represento un 30% del uso de 5 horas.
+
+El costo de colones de ChatGPT Premium son 20USD o 10 000 colones aproximadamente.
+EL estudiante que hizo esta parte, solamente paga 3300 colones, pues comparte cuenta con otras 3 personas. 
+
+## 10. Responsabilidad y revisión humana
+
+La persona 1 debe:
+
+- Comprender las funciones incorporadas.
+- Revisar sus parámetros y resultados.
+- Ejecutar y analizar las pruebas.
+- Corregir los errores encontrados.
+- Mantener coherencia entre código y documentación matemática.
+- Comunicar las interfaces a la persona 2.
+- Registrar los cambios posteriores y sus prompts.
+
+El contenido generado por IA es una propuesta de trabajo.
+Su incorporación no sustituye la revisión ni la validación.
+
+## 11. Mantenimiento del registro
+
+En los siguientes avances se agregarán:
+
+- Nuevos prompts relacionados con la persona 1.
+- Archivos generados o modificados.
+- Errores encontrados y correcciones.
+- Resultados reales de pruebas.
+- Evidencias de integración.
+- Información verificable de modalidad, tokens y costos.
+
+No se eliminarán los fallos relevantes del registro al corregirlos.
+Se documentará su resolución.

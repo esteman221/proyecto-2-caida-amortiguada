@@ -21,7 +21,20 @@ alcanzar una velocidad de aterrizaje objetivo.
 
 La rama principal del repositorio es `main`.
 
+## Links Utiles:
+
+### Respecto al Uso de la IA:
+
+- [Uso de IA — Persona 1](USO-IA-P1.md)
+
 ## Versionamiento
+
+### v0.3.3 — Respecto al Uso de la IA
+
+- Incorporación de USO-IA-P1.md con el alcance de la asistencia
+  de IA, la secuencia de solicitudes y las verificaciones
+  registradas para la persona 1 del Proyecto 2.
+- Pendiente: Documentos de Integracion respecto a la Persona 2 y documentacion matematica (modelo y explicaciones). 
 
 ### v0.3.2 — Refinamiento del calculo del impacto y pruebas
 
