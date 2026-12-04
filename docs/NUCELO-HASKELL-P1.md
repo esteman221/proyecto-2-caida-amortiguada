@@ -532,3 +532,5 @@ Para cerrar la entrega del núcleo se requiere:
 
 El código propuesto y los resultados esperados no constituyen
 por sí solos evidencia de pruebas aprobadas.
+
+Esto debe ser revisado por la Persona 2, a la hora de recibir los avances.

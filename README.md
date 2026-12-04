@@ -33,6 +33,14 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3.5 — Respecto a la Documentacion (nuevamente)
+
+- Aprobación de 14 pruebas del núcleo Haskell: siete de RK4
+  y siete de refinamiento del impacto.
+- Registro de resultados en pruebas/resultados/haskell-nucleo.md.
+- Pendiente: comprobación de múltiples pasos, convergencia
+  e integración con la persona 2.
+
 ### v0.3.4 — Respecto a la Documentacion
 
 - Documentación matemática de las derivadas, el operador RK4

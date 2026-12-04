@@ -254,6 +254,43 @@ La IA preparó `docs/NUCLEO-HASKELL-P1.md`, incluyendo:
 
 No se ejecutaron pruebas como parte de esta respuesta.
 
+21. El usuario compartió las salidas completas de PruebaImpacto
+    y PruebaRK4. Ambas finalizaron con siete casos aprobados.
+
+La IA interpretó las salidas y propuso registrar las evidencias.
+Las pruebas fueron ejecutadas por el usuario en su entorno.
+
+Codigo dado:
+>       ghc -Wall -isrc/haskell \
+>               -outputdir build/pruebas-rk4 \
+>               pruebas/haskell/PruebaRK4.hs \
+>               -o build/pruebas-rk4/prueba-rk4
+>
+>       ./build/pruebas-rk4/prueba-rk4
+>[OK] RK4-01: caida libre desde reposo
+>[OK] RK4-02: caida libre con estado inicial no nulo
+>[OK] RK4-03: resistencia comparada con solucion analitica
+>[OK] RK4-04: rechazar masa cero
+>[OK] RK4-05: rechazar paso cero
+>[OK] RK4-06: rechazar beta negativo
+>[OK] RK4-07: rechazar estado con NaN
+>Todas las pruebas de RK4 pasaron.
+
+>        ghc -Wall -isrc/haskell \
+>               -outputdir build/pruebas-impacto \
+>               pruebas/haskell/PruebaImpacto.hs \
+>               -o build/pruebas-impacto/prueba-impacto
+>
+>       ./build/pruebas-impacto/prueba-impacto
+>[OK] IMP-01: impacto en caida libre
+>[OK] IMP-02: impacto con resistencia
+>[OK] IMP-03: rechazar un paso que no alcanza el suelo
+>[OK] IMP-04: rechazar estado previo en el suelo
+>[OK] IMP-05: detectar limite de iteraciones
+>[OK] IMP-06: rechazar tolerancia temporal cero
+>[OK] IMP-07: propagar error de masa desde RK4
+>Todas las pruebas de impacto pasaron.
+
 ## 7. Problema detectado y corrección propuesta
 
 ### Error al encontrar Prelude
@@ -279,8 +316,8 @@ El problema no requirió modificar el código de esos módulos.
 |---|---|
 | Sintaxis y tipos de `Tipos.hs` | Salida de GHC compartida por el usuario, sin errores ni advertencias visibles. |
 | Sintaxis y tipos de `Modelo.hs` | Salida de GHC compartida por el usuario, sin errores ni advertencias visibles. |
-| Pruebas de RK4 | Código propuesto; salida de ejecución aún no aportada en este registro. |
-| Pruebas de impacto | Código propuesto; salida de ejecución aún no aportada en este registro. |
+| Pruebas de RK4 | Siete pruebas aprobadas; salida de ejecución compartida por el usuario. |
+| Pruebas de impacto | Siete pruebas aprobadas; salida de ejecución compartida por el usuario. |
 | Integración con la persona 2 | Pendiente de registrar. |
 
 La comprobación con `-fno-code` verifica sintaxis y tipos.
