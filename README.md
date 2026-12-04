@@ -23,6 +23,17 @@ La rama principal del repositorio es `main`.
 
 ## Versionamiento
 
+### v0.3 — Núcleo numérico (en desarrollo)
+
+- Definición de tipos compartidos para estados, configuración,
+  resultados y errores en Haskell.
+- Implementación de las derivadas del modelo físico.
+- Se creo la rama de haskell-nucleo, donde se desarrollara la parte de la Persona 1 (vista en CONTEXTO-Y-DISTRIBUCION.md)
+- Comprobación de sintaxis y tipos de Tipos.hs y Modelo.hs
+  completada con GHC, sin errores ni advertencias.
+- Pendiente: paso RK4, refinamiento del impacto y pruebas
+  numéricas de los núcleos de Haskell y Scheme.
+
 ### v0.2 — Planificación y decisiones de implementación
 
 - Distribución del trabajo entre cuatro integrantes.
