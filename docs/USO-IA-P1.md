@@ -239,6 +239,21 @@ Los archivos ejecutables de pruebas permanecen en
 Esta solicitud continúa el trabajo y da lugar a la preparación
 del presente documento.
 
+### Documentación matemática e integración
+
+20. “A continuar”
+
+La IA preparó `docs/NUCLEO-HASKELL-P1.md`, incluyendo:
+
+- Descripción matemática de derivadas, RK4 e impacto.
+- Correspondencia entre fórmulas y funciones Haskell.
+- Contratos y códigos de error.
+- Instrucciones de integración para la persona 2.
+- Distinción entre tolerancia temporal y error numérico total.
+- Lista de verificaciones pendientes.
+
+No se ejecutaron pruebas como parte de esta respuesta.
+
 ## 7. Problema detectado y corrección propuesta
 
 ### Error al encontrar Prelude

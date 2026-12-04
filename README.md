@@ -27,7 +27,19 @@ La rama principal del repositorio es `main`.
 
 - [Uso de IA — Persona 1](USO-IA-P1.md)
 
+### Documentacion a partes realizadas:
+
+- [Núcleo numérico en Haskell — Persona 1](docs/NUCLEO-HASKELL-P1.md)
+
 ## Versionamiento
+
+### v0.3.4 — Respecto a la Documentacion
+
+- Documentación matemática de las derivadas, el operador RK4
+  y el refinamiento del impacto.
+- Definición de las interfaces y responsabilidades para integrar
+  el núcleo de Haskell con la simulación de la persona 2.
+- Pendiente: Validaciones finales y documentacion matematica. 
 
 ### v0.3.3 — Respecto al Uso de la IA
 
