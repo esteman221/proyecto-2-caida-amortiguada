@@ -37,19 +37,13 @@ corrección de estilo o redacción.
 
 ## 4. Secuencia de prompts
 
-| # | Fecha | Prompt suministrado | Componente | Resultado adoptado |
+| # | Fecha | Prompt | Componente | Resultado adoptado |
 |---|---|---|---|---|
-| 1 | 2026-12-05 | “explore el repo y termine la tarea de la persona 3 y commits y merge cuando pasa toda las pruebas” | Núcleo Scheme completo, casos compartidos, documentación | Módulos `tipos`, `modelo`, `rk4`, `impacto`; 24 pruebas; casos consolidados; documentación. |
+| 1 | 2026-12-05 | Prompt 1 (ver abajo) | Núcleo Scheme completo, casos compartidos, documentación | Módulos `tipos`, `modelo`, `rk4`, `impacto`; 24 pruebas; casos consolidados; documentación. |
 
 Correcciones posteriores se agregarán como filas nuevas.
 
-### 4.1. Prompt reformulado
-
-La tabla anterior conserva el prompt tal como se escribió.
-La siguiente versión reformula la misma solicitud con técnicas
-de *prompt engineering* (rol, contexto, tarea por pasos,
-restricciones, criterios de aceptación y formato de entrega),
-para reutilizarla en solicitudes futuras o por otros integrantes.
+### 4.1. Prompt 1
 
 ```text
 Rol: Actúa como desarrollador de Scheme (GNU Guile 3.0) con
