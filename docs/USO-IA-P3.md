@@ -43,6 +43,59 @@ corrección de estilo o redacción.
 
 Correcciones posteriores se agregarán como filas nuevas.
 
+### 4.1. Prompt reformulado
+
+La tabla anterior conserva el prompt tal como se escribió.
+La siguiente versión reformula la misma solicitud con técnicas
+de *prompt engineering* (rol, contexto, tarea por pasos,
+restricciones, criterios de aceptación y formato de entrega),
+para reutilizarla en solicitudes futuras o por otros integrantes.
+
+```text
+Rol: Actúa como desarrollador de Scheme (GNU Guile 3.0) con
+experiencia en métodos numéricos y programación funcional.
+
+Contexto: Este repositorio es el Proyecto 2 de IC4700 Lenguajes
+de Programación: simulación de la caída amortiguada de un
+paracaidista con RK4 y búsqueda automática de beta, implementada
+en Haskell y en Scheme. Las responsabilidades están en
+docs/CONTEXTO-Y-DISTRIBUCION.md y los acuerdos técnicos en
+docs/IMPLEMENTACION.md. El núcleo Haskell equivalente (persona 1)
+está en la rama haskell-nucleo.
+
+Tarea: Completa el trabajo de la persona 3 (núcleo numérico en
+Scheme):
+1. Lee la documentación y el núcleo Haskell para respetar los
+   mismos contratos, orden de parámetros y códigos de error.
+2. Implementa en src/scheme/caida/: tipos.scm, modelo.scm
+   (calcular-derivadas), rk4.scm (paso-rk4) e impacto.scm
+   (refinar-impacto).
+3. Escribe pruebas ejecutables en pruebas/scheme/ contra
+   soluciones analíticas: derivadas, RK4 sin resistencia y con
+   beta fijo, refinamiento del impacto, casos de error y
+   convergencia.
+4. Consolida los casos compartidos en
+   pruebas/casos/casos-de-prueba.md con referencias analíticas
+   calculadas de forma independiente.
+5. Documenta contratos y ejemplos para la persona 4, y registra
+   el uso de IA.
+
+Restricciones:
+- Registros SRFI-9 sin modificadores; sin set! ni estado global.
+- Fallos explícitos (éxito/fallo), sin excepciones ni valores
+  especiales como -1 o NaN.
+- El núcleo no lee ni imprime.
+- No inventes resultados, tokens ni costos.
+
+Criterios de aceptación y entrega:
+- Trabaja en la rama scheme-nucleo con commits descriptivos.
+- Ejecuta todas las pruebas con Guile 3.0 y registra la salida
+  real en pruebas/resultados/scheme-nucleo.md.
+- Fusiona en main solo si todas las pruebas pasan; si algo
+  falla o falta una herramienta, detente y explica por qué.
+- Al terminar, resume lo hecho, los resultados y lo pendiente.
+```
+
 ## 5. Consumo y costo
 
 Claude Code no mostró en esta sesión un desglose de tokens ni un
