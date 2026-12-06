@@ -21,7 +21,25 @@ alcanzar una velocidad de aterrizaje objetivo.
 
 La rama principal del repositorio es `main`.
 
+## Núcleo Scheme (persona 3)
+
+- Documentación: [docs/NUCLEO-SCHEME-P3.md](docs/NUCLEO-SCHEME-P3.md)
+- Uso de IA: [docs/USO-IA-P3.md](docs/USO-IA-P3.md)
+- Casos compartidos: [pruebas/casos/casos-de-prueba.md](pruebas/casos/casos-de-prueba.md)
+- Pruebas (Guile 3.0, desde la raíz): `sh pruebas/scheme/ejecutar-pruebas.sh`
+
 ## Versionamiento
+
+### v0.3.7 — Núcleo numérico en Scheme
+
+- Tipos SRFI-9 inmutables, derivadas, paso RK4 y refinamiento
+  del impacto en `src/scheme/caida/`, con los mismos contratos
+  y códigos de error que el núcleo Haskell.
+- 24 pruebas aprobadas con GNU Guile 3.0.11
+  (`pruebas/resultados/scheme-nucleo.md`).
+- Casos de prueba compartidos consolidados, con referencias
+  analíticas para la búsqueda de beta.
+- Pendiente: simulación, búsqueda de beta y programa (persona 4).
 
 ### v0.2 — Planificación y decisiones de implementación
 
