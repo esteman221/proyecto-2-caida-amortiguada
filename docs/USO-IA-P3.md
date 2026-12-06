@@ -92,6 +92,22 @@ Criterios de aceptación y entrega:
 
 ## 5. Consumo y costo
 
+### 5.1. Costo de la suscripción
+
+| Concepto | Valor |
+|---|---:|
+| Precio de lista de Claude Pro (pago mensual) | US$ 20.00 |
+| Tipo de cambio de referencia BCCR, venta (4–5 dic 2026) | ₡445.26 |
+| Costo mensual del plan | ₡8 905.20 |
+| Parte proporcional a los 7 días de uso (7/30) | ₡2 077.88 |
+
+Cálculos:
+
+- Costo mensual: US$ 20.00 × ₡445.26 = ₡8 905.20.
+- Parte proporcional: ₡8 905.20 × 7 / 30 = ₡2 077.88.
+
+### 5.2. Tokens
+
 Claude Code no mostró en esta sesión un desglose de tokens ni un
 costo por solicitud. No se inventan cifras: se registra la limitación
 y se consultará al profesor qué evidencia acepta (por ejemplo, el
