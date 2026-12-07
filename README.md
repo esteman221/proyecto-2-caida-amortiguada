@@ -44,9 +44,19 @@ La rama principal del repositorio es `main`.
 - [Casos de prueba compartidos](pruebas/casos/casos-de-prueba.md)
 - [Resultados completos en Haskell](pruebas/resultados/resultados-haskell.md)
 - [Resultados completos en Scheme](pruebas/resultados/resultados-scheme.md)
+- [Comparación entre Haskell y Scheme](pruebas/resultados/comparacion-lenguajes.md)
 - Núcleo Scheme (Guile 3.0, desde la raíz): `sh pruebas/scheme/ejecutar-pruebas.sh`
 
 ## Versionamiento
+
+### v0.7.0 — Comparación entre lenguajes (Haskell vs Scheme)
+
+- Consolidación de la comparación numérica, de errores y de arquitectura entre
+  Haskell (GHC 9.6.7) y Scheme (GNU Guile 3.0.11) en
+  `pruebas/resultados/comparacion-lenguajes.md`.
+- Verificación de coincidencia de 9 cifras decimales y `33762` pasos en el caso
+  de referencia (`PROG-01`), así como paridad 1 a 1 en códigos de error de
+  `VAL`, `SIM` y `BUS`.
 
 ### v0.6.0 — Integración completa en Haskell (Persona 2)
 
