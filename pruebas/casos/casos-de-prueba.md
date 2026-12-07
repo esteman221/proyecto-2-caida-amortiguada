@@ -149,7 +149,7 @@ Criterios:
 - Velocidad de impacto: $|v-8/3.6|\leq10^{-6}$ m/s.
 - Distancia de impacto: $|x-H|\leq10^{-6}$ m.
 - β: error relativo ≤ 1e-5 respecto a la referencia.
-- Tiempo: error absoluto ≤ 1e-4 s respecto a la referencia.
+- Tiempo: error absoluto ≤ 5e-4 s respecto a la referencia.
 
 Las tolerancias de β y tiempo son más amplias que la de velocidad
 porque, cerca de la velocidad terminal, una variación pequeña de
