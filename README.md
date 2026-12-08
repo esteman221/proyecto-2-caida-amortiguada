@@ -26,20 +26,52 @@ La rama principal del repositorio es `main`.
 ### Respecto al Uso de la IA:
 
 - [Uso de IA — Persona 1](docs/USO-IA-P1.md)
+- [Uso de IA — Persona 2](docs/USO-IA-P2.md)
 - [Uso de IA — Persona 3](docs/USO-IA-P3.md)
+- [Uso de IA — Persona 4](docs/USO-IA-P4.md)
 
 ### Documentacion a partes realizadas:
 
 - [Núcleo numérico en Haskell — Persona 1](docs/NUCELO-HASKELL-P1.md)
 - [Integración Haskell — guía para la Persona 2](docs/INTEGRACION-P2.md)
+- [Ejecución en Haskell — Persona 2](docs/ejecucion-haskell.md)
+- [Función matemática de los programas](docs/funcion-matematica.md)
 - [Núcleo numérico en Scheme — Persona 3](docs/NUCLEO-SCHEME-P3.md)
+- [Ejecución en Scheme — Persona 4](docs/ejecucion-scheme.md)
 
 ### Pruebas:
 
 - [Casos de prueba compartidos](pruebas/casos/casos-de-prueba.md)
+- [Resultados completos en Haskell](pruebas/resultados/resultados-haskell.md)
+- [Resultados completos en Scheme](pruebas/resultados/resultados-scheme.md)
+- [Comparación entre Haskell y Scheme](pruebas/resultados/comparacion-lenguajes.md)
 - Núcleo Scheme (Guile 3.0, desde la raíz): `sh pruebas/scheme/ejecutar-pruebas.sh`
 
 ## Versionamiento
+
+### v0.7.0 — Comparación entre lenguajes (Haskell vs Scheme)
+
+- Consolidación de la comparación numérica, de errores y de arquitectura entre
+  Haskell (GHC 9.6.7) y Scheme (GNU Guile 3.0.11) en
+  `pruebas/resultados/comparacion-lenguajes.md`.
+- Verificación de coincidencia de 9 cifras decimales y `33762` pasos en el caso
+  de referencia (`PROG-01`), así como paridad 1 a 1 en códigos de error de
+  `VAL`, `SIM` y `BUS`.
+
+### v0.6.0 — Integración completa en Haskell (Persona 2)
+
+- Implementación de `Configuracion.hs`, `Validacion.hs`, `Simulacion.hs`,
+  `Busqueda.hs`, `EntradaSalida.hs` y `Main.hs` en `src/haskell/` usando
+  únicamente `base`.
+- Compilación sin advertencias con GHC 9.6.7 (`-O2 -Wall`).
+- 41 de 41 pruebas aprobadas (18 de regresión del núcleo + 23 de validación,
+  simulación y búsqueda) registradas en `pruebas/resultados/resultados-haskell.md`.
+- Caso de referencia (`80`, `50`, `1500`) verificado con coincidencia de 9
+  cifras decimales frente a la implementación en Scheme.
+- Incorporación de `docs/ejecucion-haskell.md`, `docs/funcion-matematica.md`,
+  `docs/USO-IA-P2.md` y `pruebas/casos/haskell/integracion.md`.
+- Pendiente: comparación formal consolidada entre lenguajes (`comparacion-lenguajes.md`)
+  y revisión final de cierre.
 
 ### v0.3.7 — Núcleo numérico en Scheme
 
